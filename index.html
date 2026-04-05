@@ -4,29 +4,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>JS</title>
+    <title>Cajero Automatico</title>
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 
 <body>
+    <h1 id="title"><i class="fa-solid fa-building-columns"></i> &nbsp;Cajero Automatico</h1>
+    <div id="divisor"></div>
     <div id="content">
-        <h1>Cajero Automatico</h1>
-        <div id="container">
-            <div>
-                <p id="saldo"></p>
+
+        <!-- USER UI -->
+        <section id="user">
+            <div id="user-balance">
+                <p id="balance"></p>
+                <p id="balance-preview"></p>
             </div>
-            <div>
-                <p>Ingresa un monto:</p>
-                <input id="input" type="text" placeholder="Monto ($)">
-                <div id="buttons">
-                    <button onclick="depositar()">Depositar</button>
-                    <button onclick="retirar()">Retirar</button>
+            <div id="user-input">
+                <div id="input-fields">
+                    <p>Ingresa un monto:</p>
+                    <input id="input-amount" type="text" placeholder="Monto ($)">
+                </div>
+                <div id="input-btns">
+                    <button id="input-deposit">Depositar</button>
+                    <button id="input-withdraw">Retirar</button>
                 </div>
             </div>
-        </div>
+        </section>
+
+        <!-- TRANSACTION UI -->
+        <section id="tx">
+            <div id="tx-stack" class="none">
+                <p id="tx-label">Deposita o Retira para ver tus transacciones</p>
+            </div>
+            <div id="tx-btns">
+                <div id="select-btns">
+                    <button id="tx-moveup">Mover Arriba</button>
+                    <button id="tx-movedown">Mover Abajo</button>
+                    <button id="tx-delete">Eliminar</button>
+                </div>
+                <div id="noselect-btns">
+                    <button id="tx-applyall">Aplicar</button>
+                    <button id="tx-deleteall">Eliminar Todos</button>
+                </div>
+            </div>
+        </section>
     </div>
 
-    <script src="js/script.js"></script>
+    <!-- TRANSACTION CARD BLUEPRINT -->
+    <template id="tx-bp">
+        <div class="tx-card">
+            <p class="tx-title"></p>
+            <p class="tx-balance"></p>
+        </div>
+    </template>
+
+    <script type="module" src="js/user.js"></script>
+    <script type="module" src="js/transaction.js"></script>
 </body>
 
 </html>

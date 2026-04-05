@@ -7,9 +7,12 @@
 
     margin: 0;
     padding: 0;
+
+    --blue: rgb(0, 110, 255);
+    --gray: #f5f7fa;
 }
 
-#content {
+body {
     width: 100%;
     height: 100vh;
 
@@ -17,55 +20,94 @@
     align-items: center;
     justify-content: center;
     flex-direction: column;
+
+    background-image: url(../images/Background.png);
+    background-repeat: no-repeat;
+    background-size: 105vw 105vh;
+    background-position: calc(50% - 10px) 40%;
 }
 
-h1 {
+#title, #title>i {
     font-weight: 800;
     font-size: 40px;
 }
 
-#container {
-    margin: 40px 80px;
+#divisor {
+    margin: 10px 0;
 
-    height: 200px;
-    width: 400px;
+    height: 2px;
+    width: 720px;
 
-    display: flex;
-    align-items: stretch;
-    justify-content: space-between;
-    flex-direction: column;
+    background-image: linear-gradient(to right,
+            rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.5) 40%,
+            rgba(0, 0, 0, 0.5) 60%, rgba(0, 0, 0, 0) 100%);
+}
 
+#content {
+    margin: 20px 80px;
+
+    height: 360px;
+    width: 720px;
+    max-height: 360px;
+
+    display: grid;
+    grid-template-columns: calc(40% - 16px) calc(60% - 16px);
+    gap: 32px;
+}
+
+button {
+    transition: all 0.2s ease-in-out;
+}
+
+button:hover {
+    scale: 1.1;
+}
+
+button:active {
+    transition: none;
+    scale: 0.9;
+}
+
+/*USER UI*/
+#user {
+    height: 100%;
+    max-height: inherit;
+
+    display: grid;
+    grid-template-rows: calc(55% - 10px) calc(45% - 10px);
     gap: 20px;
 }
 
-#container>div {
+#user>div {
     padding: 20px;
 
     border-radius: 10px;
-    border: solid black 2px;
+    border: 2px solid rgba(0, 0, 0, 0.7);
+    background-color: white;
 
+    display: flex;
+    flex-direction: column;
+}
+
+#user-balance {
+    gap: 10px;
+}
+
+#balance-preview {
+    transition: all 0.2s ease-in-out;
+}
+
+#user-input {
+    justify-content: space-between;
+}
+
+#input-fields {
     display: flex;
     flex-direction: column;
     gap: 10px;
 }
 
-#buttons {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-}
-
-#buttons>button {
-    padding: 4px 0;
-    width: 100%;
-
-    border: none;
-    border-radius: 4px;
-    background-color: rgb(0, 110, 255);
-    color: white;
-}
-
-input {
+#input-amount {
     padding: 4px;
 
     border: none;
@@ -73,6 +115,141 @@ input {
     background-color: rgb(231, 231, 231);
 }
 
-#saldo {
-    transition: all 0.3s ease-out;
+#input-btns {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+#input-btns button {
+    padding: 4px 0;
+    width: 100%;
+
+    border: none;
+    border-radius: 4px;
+    background-color: var(--blue);
+    color: white;
+}
+
+/*TRANSACTION UI*/
+#tx {
+    height: 100%;
+    max-height: inherit;
+
+    border-radius: 10px;
+    background-color: var(--blue);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+#tx>div {
+    padding: 20px;
+}
+
+#tx-stack {
+    height: 80%;
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#tx-label {
+    text-align: center;
+    font-weight: 800;
+    font-size: 24px;
+    color: white;
+}
+
+#tx-stack.none {
+    align-items: center;
+    justify-content: center;
+}
+
+#tx-stack:not(.none) #tx-label {
+    display: none;
+}
+
+.tx-card {
+    padding: 16px 20px;
+
+    border-radius: 10px;
+    border: solid white 2px;
+    background-color: white;
+
+    color: black;
+
+    transition: all 0.3s ease-in-out;
+}
+
+.tx-card:hover {
+    opacity: 0.8;
+    translate: 0 -3px;
+}
+
+.tx-title {
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.tx-card.isDeposit .tx-balance {
+    color: green;
+}
+
+.tx-card:not(.isDeposit) .tx-balance {
+    color: red;
+}
+
+#tx-btns>div {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+#tx-btns button {
+    padding: 4px 0;
+    width: 100%;
+
+    border: none;
+    border-radius: 4px;
+    background-color: white;
+    color: black;
+}
+
+#tx.select {
+    #select-btns {
+        display: flex;
+    }
+
+    #noselect-btns {
+        display: none;
+    }
+}
+
+#tx:not(.select) {
+    #select-btns {
+        display: none;
+    }
+
+    #noselect-btns {
+        display: flex;
+    }
+}
+
+.tx-card.select {
+    background-color: var(--blue);
+    color: white;
+
+    .tx-balance {
+        color: black;
+    }
+}
+
+/*SHADOWS*/
+#user>div,
+#tx {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
